@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Travel Recommendation System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 AI Travel Recommendation System</h1>
+            <p>Smart destination matching using machine learning algorithms</p>
+        </header>
+
+        <form id="recommendationForm" method="POST" action="{{ url_for('recommend') }}">
+            <div class="form-group">
+                <label for="budget">Budget Range:</label>
+                <select id="budget" name="budget" required>
+                    <option value="">Select your budget</option>
+                    <option value="low">💰 Low ($0 - $500)</option>
+                    <option value="medium">💳 Medium ($400 - $1000)</option>
+                    <option value="high">💎 High ($800+)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="type">Type of Destination:</label>
+                <select id="type" name="type" required>
+                    <option value="">Select destination type</option>
+                    <option value="Beach">🏖️ Beach</option>
+                    <option value="Adventure">🏔️ Adventure</option>
+                    <option value="Nature">🌿 Nature</option>
+                    <option value="Cultural">🏛️ Cultural</option>
+                    <option value="Mountain">⛰️ Mountain</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="season">Preferred Season:</label>
+                <select id="season" name="season" required>
+                    <option value="">Select season</option>
+                    <option value="Spring">🌸 Spring</option>
+                    <option value="Summer">☀️ Summer</option>
+                    <option value="Autumn">🍂 Autumn</option>
+                    <option value="Winter">❄️ Winter</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="climate">Weather Preference:</label>
+                <select id="climate" name="climate" required>
+                    <option value="">Select weather</option>
+                    <option value="sunny">☀️ Sunny</option>
+                    <option value="mild">🌤️ Mild</option>
+                    <option value="breezy">💨 Breezy</option>
+                    <option value="snowy">❄️ Snowy</option>
+                    <option value="tropical">🌴 Tropical</option>
+                </select>
+            </div>
+
+            <button type="submit">Get AI Recommendations 🤖</button>
+            <a href="{{ url_for('analytics') }}" class="analytics-btn">📊 View Analytics</a>
+        </form>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

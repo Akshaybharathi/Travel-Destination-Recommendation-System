@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Recommendation System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌍 Welcome, {{ user.name }}!</h1>
+            <p>Discover your perfect destination based on your mood, budget & preferences</p>
+            <div>
+                <a href="{{ url_for('profile') }}" class="back-btn">👤 Profile</a>
+                <a href="{{ url_for('analytics_dashboard') }}" class="back-btn">📊 Analytics</a>
+                <a href="{{ url_for('logout') }}" class="back-btn">Logout</a>
+            </div>
+        </header>
+
+        <form id="recommendationForm" method="POST" action="{{ url_for('recommend') }}">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="life_situation">Life Situation:</label>
+                    <select id="life_situation" name="life_situation" required>
+                        <option value="">Select your situation</option>
+                        <option value="heartbreak">💔 Heartbreak/Love Failure</option>
+                        <option value="newlywed">💕 Newly Married</option>
+                        <option value="college_students">🎓 College Students</option>
+                        <option value="family">👨‍👩‍👧‍👦 Family Trip</option>
+                        <option value="solo">🚶‍♂️ Solo Travel</option>
+                        <option value="friends">👥 Friends Group</option>
+                        <option value="spiritual">🧘‍♂️ Spiritual Journey</option>
+                        <option value="adventure">🏔️ Adventure Seeker</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="mood">Current Mood:</label>
+                    <select id="mood" name="mood" required>
+                        <option value="">Select your mood</option>
+                        <option value="happy">😊 Happy</option>
+                        <option value="peaceful">😌 Peaceful</option>
+                        <option value="adventurous">🏔️ Adventurous</option>
+                        <option value="romantic">💖 Romantic</option>
+                        <option value="healing">🧘‍♂️ Need Healing</option>
+                        <option value="party">🎉 Party Mode</option>
+                        <option value="cultural">🏛️ Cultural</option>
+                        <option value="spiritual">🕉️ Spiritual</option>
+                        <option value="depression">😔 Depression</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="budget_range">Budget Range:</label>
+                    <select id="budget_range" name="budget_range" required>
+                        <option value="">Select budget</option>
+                        <option value="8k-25k">₹8K - ₹25K (India Budget)</option>
+                        <option value="25k-50k">₹25K - ₹50K (India Premium)</option>
+                        <option value="50k-80k">₹50K - ₹80K (International Budget)</option>
+                        <option value="80k-150k">₹80K - ₹1.5L (International Mid-Range)</option>
+                        <option value="150k-250k">₹1.5L - ₹2.5L (International Premium)</option>
+                        <option value="250k-400k">₹2.5L - ₹4L (International Luxury)</option>
+                        <option value="400k+">₹4L+ (Ultra Luxury)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="season">Preferred Season:</label>
+                    <select id="season" name="season" required>
+                        <option value="">Select season</option>
+                        <option value="anytime">🌈 Anytime</option>
+                        <option value="march-june">🌸 Spring/Summer (Mar-Jun)</option>
+                        <option value="october-march">❄️ Winter (Oct-Mar)</option>
+                        <option value="april-october">☀️ Summer (Apr-Oct)</option>
+                        <option value="september-november">🍂 Autumn (Sep-Nov)</option>
+                        <option value="april-june">🌺 Spring (Apr-Jun)</option>
+                        <option value="june-september">🌧️ Monsoon (Jun-Sep)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="climate">Preferred Climate:</label>
+                    <select id="climate" name="climate" required>
+                        <option value="">Select climate</option>
+                        <option value="sunny">☀️ Sunny</option>
+                        <option value="mild">🌤️ Mild</option>
+                        <option value="breezy">💨 Breezy</option>
+                        <option value="snowy">❄️ Snowy</option>
+                        <option value="tropical">🌴 Tropical</option>
+                        <option value="rainy">🌧️ Rainy</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="location_type">Location Preference:</label>
+                    <select id="location_type" name="location_type" required>
+                        <option value="">Select location</option>
+                        <option value="india">🇮🇳 India Only</option>
+                        <option value="international">🌍 International Only</option>
+                        <option value="both">🌏 Both India & International</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Get Recommendations 🔍</button>
+        </form>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

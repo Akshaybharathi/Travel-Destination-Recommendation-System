@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Travel Recommendation System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>👤 My Profile</h1>
+            <div>
+                <a href="{{ url_for('index') }}" class="back-btn">← Back to Search</a>
+                <a href="{{ url_for('logout') }}" class="back-btn">Logout</a>
+            </div>
+        </header>
+
+        <div class="profile-container">
+            <!-- User Info -->
+            <div class="profile-card">
+                <h3>📋 User Information</h3>
+                <div class="user-info">
+                    <p><strong>Name:</strong> {{ user.name }}</p>
+                    <p><strong>Email:</strong> {{ user.email }}</p>
+                    <p><strong>Location:</strong> {{ user.location or 'Not specified' }}</p>
+                </div>
+            </div>
+
+            <!-- Favorites -->
+            <div class="profile-card">
+                <h3>❤️ Favorite Destinations</h3>
+                {% if favorites %}
+                    <div class="favorites-list">
+                        {% for favorite in favorites %}
+                            <div class="favorite-item">
+                                <span class="destination-name">{{ favorite[0] }}</span>
+                                <span class="added-date">Added: {{ favorite[1][:10] }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="no-data">No favorite destinations yet. Start exploring!</p>
+                {% endif %}
+            </div>
+
+            <!-- Search History -->
+            <div class="profile-card">
+                <h3>🔍 Recent Searches</h3>
+                {% if search_history %}
+                    <div class="history-list">
+                        {% for search, date in search_history %}
+                            <div class="history-item">
+                                <div class="search-details">
+                                    <span class="search-tag">Mood: {{ search.mood|title }}</span>
+                                    <span class="search-tag">Budget: {{ search.budget_range }}</span>
+                                    <span class="search-tag">Location: {{ search.location_type|title }}</span>
+                                    <span class="search-tag">Season: {{ search.season|title }}</span>
+                                    <span class="search-tag">Climate: {{ search.climate|title }}</span>
+                                    <span class="search-tag">Situation: {{ search.life_situation|title }}</span>
+                                </div>
+                                <span class="search-date">{{ date[:10] }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="no-data">No search history yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Travel Recommendations</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 AI-Powered Recommendations</h1>
+            <a href="{{ url_for('index') }}" class="back-btn">← New Search</a>
+            <a href="{{ url_for('analytics') }}" class="back-btn">📊 Analytics</a>
+        </header>
+
+        {% if chart_img %}
+        <div class="chart-container">
+            <h2>📈 Recommendation Analysis</h2>
+            <img src="data:image/png;base64,{{ chart_img }}" alt="Recommendation Chart" class="chart-img">
+        </div>
+        {% endif %}
+
+        {% if recommendations %}
+            <div class="results-container">
+                <h2>🏆 Top {{ recommendations|length }} Matches</h2>
+                {% for rec in recommendations %}
+                    <div class="recommendation-card enhanced">
+                        <div class="card-header">
+                            <h3>🌍 {{ rec.destination }}</h3>
+                            <div class="match-score">
+                                <span class="score">{{ rec.match_percentage }}%</span>
+                                <span class="label">Match</span>
+                            </div>
+                        </div>
+                        
+                        <div class="destination-info">
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <span class="icon">🏛️</span>
+                                    <div>
+                                        <strong>Type</strong>
+                                        <p>{{ rec.type }}</p>
+                                    </div>
+                                </div>
+                                <div class="info-item">
+                                    <span class="icon">🌍</span>
+                                    <div>
+                                        <strong>Country</strong>
+                                        <p>{{ rec.country }}</p>
+                                    </div>
+                                </div>
+                                <div class="info-item">
+                                    <span class="icon">💰</span>
+                                    <div>
+                                        <strong>Avg Cost</strong>
+                                        <p>${{ rec.avg_cost }}</p>
+                                    </div>
+                                </div>
+                                <div class="info-item">
+                                    <span class="icon">⭐</span>
+                                    <div>
+                                        <strong>Rating</strong>
+                                        <p>{{ rec.rating }}/5.0</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="description">
+                                <p>{{ rec.description }}</p>
+                            </div>
+                            
+                            <div class="details-section">
+                                <div class="detail-box">
+                                    <h4>🌤️ Best Season</h4>
+                                    <p>{{ rec.best_season }}</p>
+                                </div>
+                                <div class="detail-box">
+                                    <h4>🌡️ Weather</h4>
+                                    <p>{{ rec.weather }}</p>
+                                </div>
+                                <div class="detail-box">
+                                    <h4>💳 Budget Category</h4>
+                                    <p>{{ rec.budget_category }}</p>
+                                </div>
+                            </div>
+                            
+                            <div class="activities-section">
+                                <h4>🎯 Activities</h4>
+                                <div class="activity-tags">
+                                    {% for activity in rec.activities %}
+                                        <span class="activity-tag">{{ activity }}</span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="no-results">
+                😔 No destinations match your criteria. <a href="{{ url_for('index') }}">Try different preferences</a>.
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
